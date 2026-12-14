@@ -60,12 +60,87 @@ void mergeSortRec(int* array, int arraySize) {
 	printf("Recursive merge sort on %d element array\n", arraySize);
 }
 
-//сортировка сли€нием - итеративный вариант
+
+
 void mergeSort(int* array, int arraySize) {
-	printf("Merge sort on %d element array\n", arraySize);
+	int* temp = (int*)malloc(arraySize * sizeof(int));
+	if (temp == NULL) return;
+	for (int step = 1; step < arraySize; step = step * 2){
+		for (int left = 0; left < arraySize - 1; left = left + 2 * step){
+			int mid = left + step - 1;
+			if (mid >= arraySize - 1){
+				continue;
+			}
+			int right = left + 2 * step - 1;
+			if (right >= arraySize){
+				right = arraySize - 1;
+			}
+			int i = left;
+			int j = mid + 1;
+			int k = left;
+			while (i <= mid && j <= right){
+				if (array[i] <= array[j]){
+					temp[k] = array[i];
+					i++;
+				} else {
+					temp[k] = array[j];
+					j++;
+				}
+				k++;
+			}
+			while (i <= mid){
+				temp[k] = array[i];
+				i++;
+				k++;
+			}
+			while (j <= right){
+				temp[k] = array[j];
+				j++;
+				k++;
+			}
+			for (int m = left; m <= right; m++){
+				array[m] = temp[m];
+			}
+		}
+	}
+	free(temp);
 }
 
+
+
+//вспомогательна€ функци€ 
+
+void qs(int* array, int left, int right){
+	int i = left;
+	int j = right;
+	int midVal = array[(left + right) / 2]; 
+
+	while (i <= j) {
+		while (array[i] < midVal){
+			i++;
+		}
+		while (array[j] > midVal){
+			j--;
+		}
+		if (i <= j){
+			int temp = array[i];
+			array[i] = array[j];
+			array[j] = temp;
+			i++;
+			j--;
+		}
+	}
+	if (left < j){
+		qs(array, left, j);
+	}
+	if (i < right){
+		qs(array, i, right);
+	}
+}
 //быстра€ сортировка
-void quickSort(int* array, int arraySize) {
-	printf("Quick sort on %d element array\n", arraySize);
+
+void quickSort(int* array, int arraySize){
+	if (arraySize > 1){
+		qs(array, 0, arraySize - 1);
+	}
 }
