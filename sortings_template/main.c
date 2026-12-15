@@ -36,7 +36,7 @@ int main() {
 	mergeSortRec(currentArray, arraySize);
 	end = clock();
 	double timemergeSortRec = ((double)(end - start)) / CLOCKS_PER_SEC;
-	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timemergeSortRec);
+	printf("Recursive merge sort on %d elements took %.6f seconds\n", arraySize, timemergeSortRec);
 	//добавить данные в массивы times, names!
 
 	copyArray(baseArray, currentArray, arraySize);
@@ -46,7 +46,7 @@ int main() {
 	mergeSort(currentArray, arraySize);
 	end = clock();
 	double timemergeSort = ((double)(end - start)) / CLOCKS_PER_SEC;
-	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timemergeSort);
+	printf("Merge sort on %d elements took %.6f seconds\n", arraySize, timemergeSort);
 	//добавить данные в массивы times, names!
 
 	copyArray(baseArray, currentArray, arraySize);
@@ -56,17 +56,17 @@ int main() {
 	quickSort(currentArray, arraySize);
 	end = clock();
 	double timequickSort = ((double)(end - start)) / CLOCKS_PER_SEC;
-	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timequickSort);
+	printf("Quick sort on %d elements took %.6f seconds\n", arraySize, timequickSort);
 	//добавить данные в массивы times, names!
 
-	copyArray(baseArray, currentArray, arraySize); //снова копируем исходный массив, чтобы не сортировать уже готовый
+	copyArray(baseArray, currentArray, arraySize); 
 
 	//shellSort
-	start = clock(); //засекаю время до начала сортировки
-	shellSort(currentArray, arraySize); //запускаю сортировку Шелла
-	end = clock(); //засекаю время сразу после сортировки
-	double timeShell = ((double)(end - start)) / CLOCKS_PER_SEC; //считаю, сколько секунд ушло
-	printf("Shell sort on %d elements took %.6f seconds\n", arraySize, timeShell); //печатаю результат на экран
+	start = clock(); 
+	shellSort(currentArray, arraySize); 
+	end = clock(); 
+	double timeShell = ((double)(end - start)) / CLOCKS_PER_SEC; 
+	printf("Shell sort on %d elements took %.6f seconds\n", arraySize, timeShell); 
 
 	//выводим таблицу
 	//printTable(names, times);
