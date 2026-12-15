@@ -45,7 +45,7 @@ void saveResults(char** names, double* times, char** fileName) {
 //вывод результатов в виде таблицы НА ЭКРАН
 void printTable(char** names, double* times) {
 	printf("\n=--------------------------------+------------------=\n");
-	printf("| Алгоритм                     | время в секундах |\n");
+	printf("| алгоритм                     | время в секундах |\n");
 	printf("=--------------------------------+------------------=\n");
 	for (int i = 0; i < 5; i++) {
 		if (names[i] != NULL) {
@@ -76,59 +76,56 @@ void mergeSortRec(int* array, int arraySize) {
 
 
 
-void mergeSort(int* array, int arraySize) {
-	int* temp = (int*)malloc(arraySize * sizeof(int));
-	if (temp == NULL) return;
-	for (int step = 1; step < arraySize; step = step * 2){
-		for (int left = 0; left < arraySize - 1; left = left + 2 * step){
+
+//сортировка слиянием - итеративный варинат
+// общей идеей является разбиение исходного массива на одиночные элементы и через проходы склееваем.
+// например первый проход - берем соседние элементы у 1 элемента и сравниваем, далее склеиваем с подходящим и тд
+
+void mergeSort(int *array, int arraySize){ 
+	for (int step = 1; step < arraySize; step = step * 2){ // step = перменая отвечающая за склеенные куски (тк мы идем с низу вверх и склеиваем по 1 элементу друг с другом)
+		for (int left = 0; left < arraySize - 1; left = left + 2 * step){ // этот цикл отвечает за нахождения границ для очередной пары
 			int mid = left + step - 1;
-			if (mid >= arraySize - 1){
+			if (mid >= arraySize - 1){ //если для левого элемента нет пары то пропускаем так как он уже отсторирован на прошлом проходе
 				continue;
 			}
-			int right = left + 2 * step - 1;
-			if (right >= arraySize){
-				right = arraySize - 1;
+			int right = left + 2 * step - 1; //находим конец правой части
+			if (right >= arraySize){ 
+				right = arraySize - 1; 
 			}
-			int i = left;
-			int j = mid + 1;
-			int k = left;
-			while (i <= mid && j <= right){
-				if (array[i] <= array[j]){
-					temp[k] = array[i];
-					i++;
+			int i = left; // указатель на левую часть
+			int j = mid + 1; // указатель на начало правого куска
+			while (i <= mid && j <= right){ 
+				if (array[i] <= array[j]){ 
+					i++; 
 				} else {
-					temp[k] = array[j];
+					int value = array[j]; // буфер для наименьшего из сравнимых чисел
+					int index = j; 
+					while (index > i){ 
+						array[index] = array[index - 1];
+						index--;
+					}
+					array[i] = value;
+					i++;
+					mid++;
 					j++;
 				}
-				k++;
-			}
-			while (i <= mid){
-				temp[k] = array[i];
-				i++;
-				k++;
-			}
-			while (j <= right){
-				temp[k] = array[j];
-				j++;
-				k++;
-			}
-			for (int m = left; m <= right; m++){
-				array[m] = temp[m];
 			}
 		}
 	}
-	free(temp);
 }
 
 
 
-//вспомогательная функция 
+//вспомогательная функцияё
+// общая идея: выбираем один опорный элемент (середину) и раскидываем все числа вокруг него:
+// всё, что меньше опорного - отправляем налево, всё что больше - направо.
+// потом повторяем то же самое для левой и правой половинок пока массив не отсортируется.
 
-void qs(int* array, int left, int right){
+// дополнительная фнукция которая сортирует в левую часть до середины наименьшие элементы а вправо наибольшие
+void qs(int *array, int left, int right){
 	int i = left;
 	int j = right;
 	int midVal = array[(left + right) / 2]; 
-
 	while (i <= j) {
 		while (array[i] < midVal){
 			i++;
@@ -144,7 +141,9 @@ void qs(int* array, int left, int right){
 			j--;
 		}
 	}
-	if (left < j){
+	// после цикла массив разделился на две части: до j (меньшие числа) и после i (большие числа)
+	if (left < j){ // После первого прохода числа слева просто меньше серединки, но между собой они всё ещё вразброс
+		// цсловием if (left < j) мы проверяем что в этом левом куске есть хотя бы два числа и запускаем для него эту же функцию заново чтобы отслортироватт и его
 		qs(array, left, j);
 	}
 	if (i < right){
