@@ -59,6 +59,15 @@ int main() {
 	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timequickSort);
 	//добавить данные в массивы times, names!
 
+	copyArray(baseArray, currentArray, arraySize); //снова копируем исходный массив, чтобы не сортировать уже готовый
+
+	//shellSort
+	start = clock(); //засекаю время до начала сортировки
+	shellSort(currentArray, arraySize); //запускаю сортировку Шелла
+	end = clock(); //засекаю время сразу после сортировки
+	double timeShell = ((double)(end - start)) / CLOCKS_PER_SEC; //считаю, сколько секунд ушло
+	printf("Shell sort on %d elements took %.6f seconds\n", arraySize, timeShell); //печатаю результат на экран
+
 	//выводим таблицу
 	//printTable(names, times);
 	//сохраняем результаты в файл
